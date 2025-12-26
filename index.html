@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ليلة في الغابة</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #1b1b1b;
+      overflow: hidden;
+    }
+
+    .sky {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, #0d1a2b, #1b1b1b);
+      animation: moveSky 20s linear infinite;
+    }
+
+    .moon {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      background-color: #f0f0f0;
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+      animation: moveMoon 15s linear infinite;
+    }
+
+    .trees {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 200px;
+      background-color: #2e4d36;
+      border-top-left-radius: 50%;
+      border-top-right-radius: 50%;
+    }
+
+    .tree {
+      position: absolute;
+      bottom: 0;
+      width: 50px;
+      height: 150px;
+      background-color: #3b7a4d;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .tree::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      left: -10px;
+      width: 70px;
+      height: 70px;
+      background-color: #4e8b39;
+      border-radius: 50%;
+    }
+
+    .stars {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle 3s infinite alternate;
+    }
+
+    @keyframes moveSky {
+      0% { background: linear-gradient(to bottom, #0d1a2b, #1b1b1b); }
+      100% { background: linear-gradient(to bottom, #1b1b1b, #0d1a2b); }
+    }
+
+    @keyframes moveMoon {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.5);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sky"></div>
+  <div class="moon"></div>
+
+  <div class="trees">
+    <div class="tree" style="left: 10%;"></div>
+    <div class="tree" style="left: 30%;"></div>
+    <div class="tree" style="left: 50%;"></div>
+    <div class="tree" style="left: 70%;"></div>
+    <div class="tree" style="left: 90%;"></div>
+  </div>
+
+  <div class="stars">
+    <div class="star" style="top: 5%; left: 20%; animation-delay: 0s;"></div>
+    <div class="star" style="top: 10%; left: 60%; animation-delay: 1s;"></div>
+    <div class="star" style="top: 15%; left: 40%; animation-delay: 2s;"></div>
+    <div class="star" style="top: 30%; left: 10%; animation-delay: 1.5s;"></div>
+    <div class="star" style="top: 40%; left: 80%; animation-delay: 0.5s;"></div>
+    <div class="star" style="top: 50%; left: 60%; animation-delay: 3s;"></div>
+    <div class="star" style="top: 60%; left: 30%; animation-delay: 0.7s;"></div>
+    <div class="star" style="top: 70%; left: 80%; animation-delay: 2.3s;"></div>
+    <div class="star" style="top: 80%; left: 15%; animation-delay: 1.2s;"></div>
+  </div>
+
+  <script>
+    // تحريك القمر في الفضاء
+    const moon = document.querySelector('.moon');
+    let moonPosition = 0;
+    function moveMoon() {
+      moonPosition += 0.1;
+      if (moonPosition > 100) moonPosition = -10;
+      moon.style.left = moonPosition + '%';
+      requestAnimationFrame(moveMoon);
+    }
+    moveMoon();
+
+    // إضافة النجوم المتلألئة
+    function generateStars() {
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        document.querySelector('.stars').appendChild(star);
+      }
+    }
+
+    generateStars();
+  </script>
+
+</body>
+</html>
